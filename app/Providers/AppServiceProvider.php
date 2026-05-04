@@ -2,14 +2,7 @@
 
 namespace App\Providers;
 
-use App\Repositries\CartRepositry;
-use App\Repositries\CategoryRepositry;
-use App\Repositries\Interfaces\CartRepositryInterface;
-use App\Repositries\Interfaces\CategoryRepositryInterface;
-use App\Repositries\Interfaces\OrderRepositryInterface;
-use App\Repositries\Interfaces\ProductRepositryInterface;
-use App\Repositries\OrderRepositry;
-use App\Repositries\ProductRepositry;
+
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -20,25 +13,25 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(
-            \App\Repositries\Interfaces\AuthRepositryInterface::class,
-            \App\Repositries\AuthRepositry::class
+            \App\Repositories\Interfaces\AuthRepositryInterface::class,
+            \App\Repositories\AuthRepositry::class
         );
         $this->app->bind(
-            ProductRepositryInterface::class,
-            ProductRepositry::class
+            \App\Repositories\Interfaces\ProductRepositoryInterface::class,
+            \App\Repositories\ProductRepository::class
         );
         $this->app->bind(
-            CategoryRepositryInterface::class,
-            CategoryRepositry::class
+            \App\Repositories\Interfaces\CategoryRepoInterface::class,
+            \App\Repositories\CategoryRepository::class
         );
         $this->app->bind(
-            CartRepositryInterface::class,
-            CartRepositry::class
+            \App\Repositories\Interfaces\CartRepositoryInterface::class,
+            \App\Repositories\CartRepository::class
         );
-        $this->app->bind(
-            OrderRepositryInterface::class,
-            OrderRepositry::class
-        );
+        // $this->app->bind(
+        //     \App\Repositories\Interfaces\OrderRepositoryInterface::class,
+        //     \App\Repositories\OrderRepository::class
+        // );
     }
 
     /**

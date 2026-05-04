@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Api\Auth\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -24,5 +25,15 @@ Route::middleware('auth:sanctum')->prefix('v1')->group(function () {
     Route::post('/products', [\App\Http\Controllers\Admin\ProductController::class, 'store']);
     Route::post('/products/{id}', [\App\Http\Controllers\Admin\ProductController::class, 'update']);
     Route::delete('/products/{id}', [\App\Http\Controllers\Admin\ProductController::class, 'destroy']);
+
+
+
+    // Cart Routes
+    Route::get('/cart/{userId}', [\App\Http\Controllers\Admin\CartController::class, 'show']);
+    Route::post('/cart/items/{userId}', [\App\Http\Controllers\Admin\CartController::class, 'addItem']);
+    Route::delete('/cart/clear/{userId}', [\App\Http\Controllers\Admin\CartController::class, 'clear']);
+
+
+    Route::post('/order/{userId}', [OrderController::class, 'placeOrder']);
     Route::post('/logout', [AuthController::class, 'logout']);
 });

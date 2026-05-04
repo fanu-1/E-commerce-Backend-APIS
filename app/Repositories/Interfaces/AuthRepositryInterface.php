@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Repositries\Interfaces;
+namespace App\Repositories\Interfaces;
 
 interface AuthRepositryInterface
 {

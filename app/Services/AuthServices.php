@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Repositries\AuthRepositry;
+use App\Repositories\AuthRepositry;
 
 class AuthServices
 {

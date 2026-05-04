@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Repositries;
+namespace App\Repositories;
 
 use App\Models\User;
-use App\Repositries\Interfaces\AuthRepositryInterface;
+use App\Repositories\Interfaces\AuthRepositryInterface;
 
 class AuthRepositry implements AuthRepositryInterface
 {
