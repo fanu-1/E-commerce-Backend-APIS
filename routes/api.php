@@ -33,7 +33,7 @@ Route::middleware('auth:sanctum')->prefix('v1')->group(function () {
     Route::post('/cart/items/{userId}', [\App\Http\Controllers\Admin\CartController::class, 'addItem']);
     Route::delete('/cart/clear/{userId}', [\App\Http\Controllers\Admin\CartController::class, 'clear']);
 
-
+    // Order Routes
     Route::post('/order/{userId}', [OrderController::class, 'placeOrder']);
     Route::post('/logout', [AuthController::class, 'logout']);
 });
